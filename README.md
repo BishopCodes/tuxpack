@@ -10,7 +10,7 @@ A CurseForge-style addon manager for **World of Warcraft: Forever** (and the oth
 ## Setup
 
 1. Get a free API key from the [CurseForge for Studios console](https://console.curseforge.com/).
-2. Install the system dependencies Tauri needs (Arch/CachyOS: `webkit2gtk-4.1`, `gtk3`, `libsoup3`; see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#linux) for other distros).
+2. Install Node.js 26 (see `.nvmrc`), pnpm and Rust, plus the system dependencies Tauri needs (Arch/CachyOS: `webkit2gtk-4.1`, `gtk3`, `libsoup3`; see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#linux) for other distros).
 3. Run it:
 
 ```sh
