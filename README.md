@@ -36,7 +36,9 @@ GitHub Actions builds and tests every push on Linux, Windows and macOS (`.github
 
 1. Bump `version` in `src-tauri/tauri.conf.json`.
 2. Push a matching tag: `git tag v0.1.0 && git push --tags` (or run **Release** from the Actions tab).
-3. The workflow attaches `.deb`/`.rpm`/`.AppImage`, `.msi`/setup `.exe`, and Apple Silicon and Intel `.dmg` files to a **draft** release. Check it, then publish.
+3. The workflow attaches `.deb`/`.rpm`/`.AppImage`, an Arch Linux `.pkg.tar.zst` (install with `sudo pacman -U tuxpack-bin-*.pkg.tar.zst`), `.msi`/setup `.exe`, and Apple Silicon and Intel `.dmg` files to a **draft** release. Check it, then publish.
+
+The Arch package is built from `packaging/arch/PKGBUILD`, which repackages the `.deb`. The release also carries that PKGBUILD with its checksum filled in, ready to push to the AUR as `tuxpack-bin`.
 
 The Windows and macOS builds aren't code-signed yet. Windows SmartScreen will warn ("More info → Run anyway"), and macOS may refuse to open a downloaded app until it's cleared with `xattr -cr /Applications/Tuxpack.app`. Signing needs an Apple Developer account (the `APPLE_*` secrets are stubbed in `release.yml`) and, for Windows, a code-signing certificate.
 

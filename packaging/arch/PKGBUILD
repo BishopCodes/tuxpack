@@ -1,0 +1,19 @@
+# Repackages the release .deb for Arch Linux. The Release workflow fills in pkgver and the
+# checksum, builds the .pkg.tar.zst and attaches it (and this PKGBUILD) to the release.
+pkgname=tuxpack-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="CurseForge addon manager for World of Warcraft (Forever, Retail, Classic)"
+arch=('x86_64')
+url="https://github.com/BishopCodes/tuxpack"
+license=('MIT')
+depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup3' 'pango' 'webkit2gtk-4.1')
+provides=('tuxpack')
+conflicts=('tuxpack')
+options=('!strip' '!debug')
+source=("Tuxpack_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/Tuxpack_${pkgver}_amd64.deb")
+sha256sums=('SKIP')
+
+package() {
+  bsdtar -xf data.tar.gz -C "$pkgdir"
+}

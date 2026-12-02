@@ -66,3 +66,29 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+
+  # Repackages the Linux .deb from the build job as an Arch Linux .pkg.tar.zst.
+  arch:
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build and upload Arch package
+        run: |
+          pacman -Syu --noconfirm --needed github-cli pacman-contrib jq
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          useradd -m builder
+          cd packaging/arch
+          sed -i "s/^pkgver=.*/pkgver=$version/" PKGBUILD
+          gh release download "v$version" -p "Tuxpack_${version}_amd64.deb"
+          chown -R builder .
+          sudo -u builder updpkgsums
+          sudo -u builder makepkg --nodeps --noconfirm
+          gh release upload "v$version" ./*.pkg.tar.zst PKGBUILD --clobber
